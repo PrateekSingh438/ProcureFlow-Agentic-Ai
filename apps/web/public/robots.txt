@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /
+
+# Phase 0 is a development foundation. Public indexing can be enabled when the
+# deployed demo and its security controls are complete.
