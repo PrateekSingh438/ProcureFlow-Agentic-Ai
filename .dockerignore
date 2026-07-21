@@ -1,0 +1,14 @@
+.git
+.github
+.env
+.venv
+**/__pycache__
+**/.pytest_cache
+**/.mypy_cache
+**/.ruff_cache
+**/node_modules
+**/.next
+**/coverage
+*.log
+PROCUREFLOW_CODEX_BUILD_SPEC.md
+
