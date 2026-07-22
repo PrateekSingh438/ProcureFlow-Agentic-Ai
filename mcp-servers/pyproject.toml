@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "procureflow-mcp-servers"
+version = "0.1.0"
+description = "Typed MCP services for ProcureFlow"
+requires-python = ">=3.12"
+dependencies = [
+  "mcp>=1.10.1,<2.0",
+  "pydantic>=2.11.7,<3.0",
+]
+
+[project.scripts]
+procureflow-vendor-mcp = "procureflow_mcp.entrypoints:run_vendor"
+procureflow-quotation-mcp = "procureflow_mcp.entrypoints:run_quotation"
+procureflow-policy-mcp = "procureflow_mcp.entrypoints:run_policy"
+procureflow-procurement-mcp = "procureflow_mcp.entrypoints:run_procurement"
+procureflow-communication-mcp = "procureflow_mcp.entrypoints:run_communication"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["procureflow_mcp*"]

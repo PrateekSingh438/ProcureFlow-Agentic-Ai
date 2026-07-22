@@ -14,6 +14,10 @@
     "test:coverage": "npm run test:coverage --workspace @procureflow/web",
     "check": "npm run lint && npm run typecheck && npm run test && npm run build"
   },
+  "overrides": {
+    "postcss": "8.5.22",
+    "sharp": "0.35.3"
+  },
   "engines": {
     "node": ">=22.0.0",
     "npm": ">=10.0.0"

@@ -25,7 +25,7 @@ TARGETS = (
 
 def is_healthy(target: Target) -> bool:
     try:
-        with urlopen(target.url, timeout=3) as response:  # noqa: S310 - fixed local smoke URLs
+        with urlopen(target.url, timeout=3) as response:
             payload = json.load(response)
             return response.status == 200 and payload.get("status") == "ok"
     except (HTTPError, URLError, TimeoutError, json.JSONDecodeError):

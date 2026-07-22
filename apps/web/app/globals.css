@@ -26,6 +26,17 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
 ::selection {
   background: rgba(120, 215, 177, 0.55);
   color: #11231f;
@@ -37,6 +48,38 @@ body {
     linear-gradient(90deg, rgba(17, 35, 31, 0.045) 1px, transparent 1px);
   background-size: 42px 42px;
   mask-image: linear-gradient(to bottom, black, transparent 78%);
+}
+
+.auth-grid {
+  background-image:
+    radial-gradient(circle at 18% 32%, rgba(120, 215, 177, 0.2), transparent 30rem),
+    radial-gradient(circle at 70% 86%, rgba(217, 142, 66, 0.13), transparent 27rem),
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: auto, auto, 48px 48px, 48px 48px;
+}
+
+@keyframes enter-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+main > div {
+  animation: enter-up 260ms ease-out both;
+}
+
+@media (max-width: 640px) {
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

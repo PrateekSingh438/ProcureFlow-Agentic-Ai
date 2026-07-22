@@ -16,8 +16,13 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "ProcureFlow | Procurement intelligence",
-  description: "Evidence-first vendor evaluation with human approval at every high-impact decision.",
+  title: {
+    default: "ProcureFlow | Decision workspace",
+    template: "%s | ProcureFlow",
+  },
+  description: "Evidence-first quotation evaluation with human approval at every high-impact decision.",
+  applicationName: "ProcureFlow",
+  robots: { index: false, follow: false },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -29,4 +34,3 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     </html>
   );
 }
-

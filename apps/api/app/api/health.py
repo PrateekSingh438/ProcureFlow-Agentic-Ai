@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from datetime import UTC, datetime
-from typing import Annotated
+from typing import Annotated, cast
 
 from fastapi import APIRouter, Depends, Request, Response, status
 
@@ -16,11 +16,11 @@ router = APIRouter(tags=["health"])
 
 
 def get_health_service(request: Request) -> HealthService:
-    return request.app.state.health_service
+    return cast(HealthService, request.app.state.health_service)
 
 
 def get_runtime_settings(request: Request) -> Settings:
-    return request.app.state.settings
+    return cast(Settings, request.app.state.settings)
 
 
 @router.get("/health/live", response_model=LivenessResponse)

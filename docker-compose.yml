@@ -52,6 +52,12 @@ services:
       DEPENDENCY_CONNECT_TIMEOUT_SECONDS: ${DEPENDENCY_CONNECT_TIMEOUT_SECONDS:-2.0}
       DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-procureflow}:${POSTGRES_PASSWORD:-procureflow_dev}@postgres:5432/${POSTGRES_DB:-procureflow}
       REDIS_URL: redis://redis:6379/0
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-development-only-replace-this-key-123456789}
+      JWT_ALGORITHM: ${JWT_ALGORITHM:-HS256}
+      JWT_ISSUER: ${JWT_ISSUER:-procureflow-api}
+      JWT_AUDIENCE: ${JWT_AUDIENCE:-procureflow-web}
+      ACCESS_TOKEN_EXPIRE_MINUTES: ${ACCESS_TOKEN_EXPIRE_MINUTES:-15}
+      REFRESH_TOKEN_EXPIRE_DAYS: ${REFRESH_TOKEN_EXPIRE_DAYS:-7}
     ports:
       - "${API_PORT:-8000}:8000"
     depends_on:
