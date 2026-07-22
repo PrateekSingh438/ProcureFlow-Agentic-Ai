@@ -1,5 +1,8 @@
 # PHASE COMPLETION REPORT
 
+> Historical Phase 0 snapshot. The repository has since completed the no-Docker local profile and
+> Phases 1–15; use [`phase-completion.md`](phase-completion.md) for the current release status.
+
 **Phase:** Phase 0 — Project Bootstrap  
 **Status:** PARTIAL
 
@@ -52,7 +55,8 @@
 ## Known limitations
 
 - Docker/Docker Compose is not installed in the execution environment, so successful live PostgreSQL/Redis connections and the four-service Compose startup gate remain unverified.
-- The GitHub connector can operate on existing repositories but cannot create one; direct GitHub API access is blocked by the environment proxy. CI therefore cannot run until an empty remote repository exists.
+- The GitHub remote now exists. Hosted CI was intentionally left aside for the selected delivery;
+  the authoritative release evidence is the local command snapshot in `phase-completion.md`.
 - The in-app browser runtime reported no available browser, so browser-driven visual inspection could not run. The production build, component tests, route tests, and HTTP smoke checks pass.
 - `npm audit` reports two moderate findings caused by Next.js 15.5.20 bundling PostCSS 8.4.31. The current stable Next.js release also bundles that version and npm offers only an unsafe major downgrade; uploaded/user-authored CSS is not processed in Phase 0.
 - FastAPI's current test client emits an upstream Starlette deprecation warning while all tests pass.
@@ -71,11 +75,11 @@
 
 ## How to run
 
-```bash
-docker compose up --build
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/setup-local.ps1
+.venv\Scripts\python.exe scripts/seed_demo.py
+powershell -ExecutionPolicy Bypass -File scripts/dev.ps1
 ```
-
-Without Docker, follow the local-development steps in `README.md` and run the API and web processes separately.
 
 ## Acceptance criteria result
 
@@ -87,8 +91,9 @@ Without Docker, follow the local-development steps in `README.md` and run the AP
 - Linting passes: PASS.
 - Type checking passes: PASS.
 - Initial tests pass: PASS.
-- One documented full-stack command exists: PASS (`docker compose up --build`).
+- A documented no-Docker setup and development workflow exists: PASS.
 
 ## Ready for next phase
 
-**NO.** Phase 0 must remain open until the remote CI Compose smoke job verifies PostgreSQL, Redis, API, and web startup together.
+**YES for the selected no-Docker profile.** Docker/Compose and hosted CI remain intentionally
+outside this delivery; managed PostgreSQL/Redis verification is environment-dependent.
