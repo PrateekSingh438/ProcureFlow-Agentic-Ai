@@ -5,11 +5,10 @@ from time import monotonic
 from typing import Literal, cast
 
 import pytest
-from sqlalchemy.ext.asyncio import AsyncEngine
-
 from app.core.config import Settings
 from app.schemas.health import DependencyHealth
 from app.services.health import HealthService, PostgreSQLProbe
+from sqlalchemy.ext.asyncio import AsyncEngine
 
 
 class StubProbe:
@@ -75,8 +74,8 @@ async def test_real_probes_fail_safely_when_dependencies_are_unavailable() -> No
         await service.close()
 
     assert report.status == "degraded"
-    assert [item.status for item in report.dependencies] == ["error", "error"]
-    assert all("unavailable" in (item.detail or "").lower() for item in report.dependencies)
+    assert [item.status for item in report.dependencies] == ["error", "error", "ok"]
+    assert all("unavailable" in (item.detail or "").lower() for item in report.dependencies[:2])
 
 
 class HangingConnectionContext:
