@@ -5,16 +5,6 @@ quotations and procurement requests. This repository currently contains the
 verified **Phase 0 project bootstrap** described by
 `PROCUREFLOW_CODEX_BUILD_SPEC.md`.
 
-## What is included
-
-- A responsive Next.js frontend with live service-readiness reporting.
-- A typed FastAPI backend with liveness and dependency-aware readiness probes.
-- PostgreSQL and Redis wired through Docker Compose health checks.
-- Reproducible linting, type checking, unit tests, builds, and GitHub Actions.
-- Production-oriented, non-root Docker images and safe environment defaults.
-
-Procurement domain models, authentication, MCP servers, and LangGraph workflows
-are deliberately deferred to their specified phases.
 
 ## Quick start
 
